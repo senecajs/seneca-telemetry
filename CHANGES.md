@@ -21,3 +21,18 @@ First entry of this change log. Earlier versions are on npm and in the git histo
   `^5.0.0`; the unused `@seneca/maintain` is removed.
 * `repository.url` uses `git+https`, `publishConfig` sets public access,
   and the package includes `README.md` and `CHANGES.md`.
+* Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict` instead of jest 29. The tests stay in
+  TypeScript: `npm test` compiles them with `src/` into `dist-test/`
+  (`tsc -p test`, ignored by git) and runs them. The 10 tests are the
+  same. `toEqual` is `equal` or `deepEqual`, `toMatchObject` is
+  `partialDeepStrictEqual` or a length and type check of the array it
+  compared, and a rejected call is checked with `assert.rejects`. The
+  compile type-checks the tests, so the `hook-placement` test reads the
+  pipelines of `seneca.root` through an untyped variable. `npm test`
+  prints a coverage report of `src/`, as jest did, with no threshold.
+  jest, `@types/jest`, esbuild, esbuild-jest, `jest.config.js` and the
+  `test-watch` script are removed. `@types/node` `^24.0.0` is a
+  declared development dependency, since `npm run build` needs it and
+  jest no longer brings it in. The repository has an `.nvmrc` that
+  selects Node.js 24.
